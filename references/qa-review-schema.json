@@ -1,0 +1,86 @@
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "category": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low", "info"]
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "file_path": {
+                    "type": "string"
+                  },
+                  "section": {
+                    "type": ["string", "null"]
+                  },
+                  "line_range": {
+                    "anyOf": [
+                      {
+                        "type": "object",
+                        "properties": {
+                          "start": { "type": "integer" },
+                          "end": { "type": "integer" }
+                        },
+                        "required": ["start", "end"],
+                        "additionalProperties": false
+                      },
+                      { "type": "null" }
+                    ]
+                  }
+                },
+                "required": ["file_path"],
+                "additionalProperties": false
+              },
+              { "type": "null" }
+            ]
+          }
+        },
+        "required": ["title", "category", "severity", "body", "recommendation", "location"],
+        "additionalProperties": false
+      }
+    },
+    "overall_assessment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "strengths": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "top_risks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 5
+    }
+  },
+  "required": ["findings", "overall_assessment", "quality_score", "strengths", "top_risks"],
+  "additionalProperties": false
+}
